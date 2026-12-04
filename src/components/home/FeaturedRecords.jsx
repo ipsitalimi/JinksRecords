@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils";
 // Desktop uses 13 sleeves in a dense four-row composition. On phones, show
 // the first six in a compact three-column wall to avoid a long image feed.
 const DESKTOP_WALL = [
-  { id: "crimson-king", span: "col-span-3 row-span-2 md:col-span-3 md:row-span-2" },
-  { id: "unknown-pleasures", span: "col-span-2 row-span-2 md:col-span-2 md:row-span-2" },
+  { id: "crimson-king", span: "col-span-2 row-span-1 md:col-span-3 md:row-span-2" },
+  { id: "unknown-pleasures", span: "col-span-1 row-span-1 md:col-span-2 md:row-span-2" },
   { id: "back-in-black", span: "col-span-1 row-span-1 md:col-span-2 md:row-span-2" },
-  { id: "ok-computer", span: "col-span-2 row-span-1 md:col-span-2 md:row-span-1" },
-  { id: "dark-side", span: "col-span-2 row-span-2 md:col-span-2 md:row-span-2" },
-  { id: "velvet-nico", span: "col-span-1 row-span-2 md:col-span-2 md:row-span-2" },
+  { id: "ok-computer", span: "col-span-1 row-span-1 md:col-span-2 md:row-span-1" },
+  { id: "dark-side", span: "col-span-2 row-span-1 md:col-span-2 md:row-span-2" },
+  { id: "velvet-nico", span: "col-span-1 row-span-1 md:col-span-2 md:row-span-2" },
   { id: "paranoid", span: "col-span-2 row-span-1 md:col-span-2 md:row-span-1" },
   { id: "london-calling", span: "col-span-2 row-span-2 md:col-span-2 md:row-span-2" },
   { id: "rumours", span: "col-span-1 row-span-1 md:col-span-2 md:row-span-1" },
