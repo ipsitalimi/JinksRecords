@@ -1,18 +1,18 @@
 import { Link } from "@tanstack/react-router";
 
 const ARTWORK = [
-  { file: "rolling-stones-some-girls.png", alt: "The Rolling Stones — Some Girls", mobile: true, size: "md:col-span-2 md:row-span-2" },
-  { file: "pink-floyd-dark-side.png", alt: "Pink Floyd — The Dark Side of the Moon", mobile: true, size: "md:col-span-1 md:row-span-2" },
-  { file: "alice-in-chains.png", alt: "Alice in Chains", mobile: false, size: "md:col-span-1 md:row-span-2" },
-  { file: "radiohead-ok-computer.png", alt: "Radiohead — OK Computer", mobile: true, size: "md:col-span-2 md:row-span-2" },
-  { file: "korn.png", alt: "Korn", mobile: true, size: "md:col-span-1 md:row-span-2" },
-  { file: "pantera.png", alt: "Pantera — Vulgar Display of Power", mobile: false, size: "md:col-span-1 md:row-span-2" },
-  { file: "anthrax.png", alt: "Anthrax — Spreading the Disease", mobile: false, size: "md:col-span-1 md:row-span-2" },
-  { file: "iron-maiden.png", alt: "Iron Maiden — The Number of the Beast", mobile: false, size: "md:col-span-1 md:row-span-2" },
-  { file: "the-strokes.png", alt: "The Strokes", mobile: true, size: "md:col-span-2 md:row-span-2" },
-  { file: "led-zeppelin-iv.png", alt: "Led Zeppelin IV", mobile: false, size: "md:col-span-2 md:row-span-2" },
-  { file: "blondie.png", alt: "Blondie", mobile: false, size: "md:col-span-1 md:row-span-2" },
-  { file: "deftones.png", alt: "Deftones", mobile: false, size: "md:col-span-1 md:row-span-2" },
+  { file: "rolling-stones-some-girls.png", alt: "The Rolling Stones — Some Girls" },
+  { file: "pink-floyd-dark-side.png", alt: "Pink Floyd — The Dark Side of the Moon" },
+  { file: "alice-in-chains.png", alt: "Alice in Chains" },
+  { file: "radiohead-ok-computer.png", alt: "Radiohead — OK Computer" },
+  { file: "korn.png", alt: "Korn" },
+  { file: "pantera.png", alt: "Pantera — Vulgar Display of Power" },
+  { file: "anthrax.png", alt: "Anthrax — Spreading the Disease" },
+  { file: "iron-maiden.png", alt: "Iron Maiden — The Number of the Beast" },
+  { file: "the-strokes.png", alt: "The Strokes" },
+  { file: "led-zeppelin-iv.png", alt: "Led Zeppelin IV" },
+  { file: "Blondie.png", alt: "Blondie" },
+  { file: "deftones.png", alt: "Deftones" },
 ];
 
 export default function FeaturedRecords() {
@@ -46,22 +46,23 @@ export default function FeaturedRecords() {
           </Link>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 grid-flow-dense auto-rows-[118px] gap-2 md:mt-7 md:grid-cols-6 md:auto-rows-[clamp(130px,15vw,210px)] md:gap-3">
+        <div className="mt-5 columns-2 gap-2 space-y-2 md:mt-7 md:columns-4 md:gap-3 md:space-y-3 xl:columns-5">
           {ARTWORK.map((art, index) => (
             <Link
               key={art.file}
               to="/records"
               search={{ q: art.alt }}
               aria-label={`Explore ${art.alt}`}
-              className={`group relative min-h-0 overflow-hidden bg-[#100f0d] ${art.mobile ? "" : "hidden md:block"} ${art.size}`}
+              className="group relative mb-2 block break-inside-avoid overflow-hidden border border-cream/10 bg-[#100f0d] md:mb-3"
             >
               <img
-                src={`/records/${art.file}`}
+                src={`/${art.file}`}
                 alt={art.alt}
                 loading={index < 4 ? "eager" : "lazy"}
-                className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                decoding="async"
+                className="block h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015]"
               />
-              <span className="pointer-events-none absolute inset-0 border border-cream/5 transition-colors group-hover:border-cream/25" />
+              <span className="pointer-events-none absolute inset-0 border border-transparent transition-colors group-hover:border-cream/35" />
             </Link>
           ))}
         </div>
