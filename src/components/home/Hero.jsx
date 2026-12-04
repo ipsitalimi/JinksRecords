@@ -13,26 +13,24 @@ const METAS = [
 export default function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
-      <div className="absolute inset-0">
-        <Image
-          src={HERO_IMAGE}
-          alt="A post-punk band playing to a packed basement crowd in deep red light"
-          className="h-full w-full"
-          fittingType="fill"
-          focalPointY={0.4}
-        />
-      </div>
+      {/* A viewport-fixed photographic plate: the content scrolls over it. */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-fixed bg-cover bg-center"
+        style={{
+          backgroundImage: `url("${HERO_IMAGE}")`,
+          backgroundPosition: "center 40%",
+        }}
+        aria-hidden="true"
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/75" aria-hidden />
       <div className="absolute inset-0 grain-overlay opacity-25" aria-hidden />
 
       <div className="relative flex min-h-[88svh] flex-col px-5 pb-8 pt-7 md:min-h-[94svh] md:px-10 md:pb-12 md:pt-9">
-        {/* understated archival kickers — location + descriptor only */}
         <div className="arch flex items-start justify-between gap-4 font-mono text-[9px] text-cream/55">
           <span>Düsseldorf · DE</span>
           <span className="hidden md:block">Independent record culture</span>
         </div>
 
-        {/* asymmetric composition: wordmark dominant, metadata as a printed side column */}
         <div className="relative flex flex-1 flex-col justify-center md:flex-row md:items-center md:gap-12">
           <div className="relative flex w-full justify-center md:w-[64%] md:justify-start">
             <Image
@@ -60,7 +58,6 @@ export default function Hero() {
           </ol>
         </div>
 
-        {/* mobile descriptor + quiet archive link */}
         <div className="flex items-end justify-between gap-4 border-t border-cream/15 pt-5">
           <span className="arch font-mono text-[9px] text-cream/55 md:hidden">
             Independent record culture
